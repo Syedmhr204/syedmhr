@@ -749,8 +749,14 @@ function CategoryPage({
       duration: 0.45,
       ease: [0.22, 1, 0.36, 1]
     },
-    className: "relative z-30 flex flex-wrap items-center gap-x-4 gap-y-1 px-6 md:px-14 py-4 text-[13px] text-neutral-400 shrink-0"
-  }, /*#__PURE__*/React.createElement("button", {
+    className: "cat-nav relative z-30 flex flex-wrap items-center gap-x-4 gap-y-1 px-6 md:px-14 py-4 text-[13px] text-neutral-400 shrink-0",
+    onClick: e => { if (e.target.closest("button:not(.menu-dots)")) e.currentTarget.classList.remove("open"); }
+  }, React.createElement("button", {
+    type: "button",
+    className: "menu-dots",
+    "aria-label": "Menu",
+    onClick: e => e.currentTarget.parentElement.classList.toggle("open")
+  }, "⋮"), /*#__PURE__*/React.createElement("button", {
     onClick: onBack,
     className: "hover:text-white transition font-medium"
   }, "Home"), /*#__PURE__*/React.createElement("span", {
@@ -1043,7 +1049,7 @@ function MediaSlider({ p, active }) {
   }, label);
   return h('div', {
     className: 'relative w-full',
-    style: many ? { touchAction: 'pan-y' } : undefined,
+    style: many ? { touchAction: 'none' } : undefined,
     onPointerDown: e => { if (many) { e.stopPropagation(); startX.current = e.clientX; } },
     onPointerUp: e => {
       const moved = startX.current === null ? 0 : e.clientX - startX.current;
