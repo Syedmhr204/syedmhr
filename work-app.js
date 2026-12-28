@@ -406,8 +406,8 @@ function DoorWall({
       className: "text-[38px] md:text-[54px] font-extrabold tracking-tight text-white leading-none"
     }, "Magic happens ", /*#__PURE__*/React.createElement("span", {
       className: "text-[#ff3b3b]"
-    }, "behind the doors"))), /*#__PURE__*/React.createElement("div", {
-      className: "relative z-10 flex items-end justify-center gap-3 sm:gap-5 md:gap-9 lg:gap-12 px-3 pb-16 flex-1 w-full max-w-7xl"
+    }, "behind the doors"))), React.createElement(DoorInfo, { categories }), React.createElement("div", {
+      className: "door-row relative z-10 flex items-end justify-center gap-3 sm:gap-5 md:gap-9 lg:gap-12 px-3 pb-16 flex-1 w-full max-w-7xl"
     }, categories.map((cat, idx) => {
       const isHovered = hovered === cat.id;
       const isOpening = opening?.id === cat.id;
@@ -654,6 +654,38 @@ function DoorArt({
 }
 
 // ─── CATEGORY PAGE (Reels-style vertical stack) ──────────────
+// Phone only: name and tagline of the door in the middle, plus dots.
+function DoorInfo({ categories }) {
+  const h = React.createElement;
+  const ref = useRef(null);
+  const [index, setIndex] = useState(0);
+  const offset = (row, door) => {
+    const a = door.getBoundingClientRect(), b = row.getBoundingClientRect();
+    return a.left + a.width / 2 - (b.left + b.width / 2);
+  };
+  useEffect(() => {
+    const row = ref.current.nextElementSibling;
+    const update = () => {
+      const distances = [...row.children].map(door => Math.abs(offset(row, door)));
+      setIndex(distances.indexOf(Math.min(...distances)));
+    };
+    row.addEventListener('scroll', update, { passive: true });
+    return () => row.removeEventListener('scroll', update);
+  }, []);
+  const show = n => {
+    const row = ref.current.nextElementSibling;
+    row.scrollBy({ left: offset(row, row.children[n]), behavior: 'smooth' });
+  };
+  const cat = categories[index] || categories[0];
+  return h('div', { ref, className: 'door-info' },
+    cat && h('h2', null, cat.hoverTitle),
+    cat && h('p', null, cat.tagline.replace(/_/g, ' ')),
+    h('div', { className: 'door-dots' }, categories.map((c, n) => h('button', {
+      key: c.id, type: 'button', 'aria-label': c.hoverTitle,
+      className: n === index ? 'on' : '', onClick: () => show(n)
+    }))));
+}
+
 function CategoryPage({
   category,
   allCategories,
@@ -756,7 +788,7 @@ function CategoryPage({
     className: "menu-dots",
     "aria-label": "Menu",
     onClick: e => e.currentTarget.parentElement.classList.toggle("open")
-  }, "⋮"), /*#__PURE__*/React.createElement("button", {
+  }, "☰ Menu"), /*#__PURE__*/React.createElement("button", {
     onClick: onBack,
     className: "hover:text-white transition font-medium"
   }, "Home"), /*#__PURE__*/React.createElement("span", {
