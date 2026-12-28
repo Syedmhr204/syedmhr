@@ -1,0 +1,23 @@
+/* Phone-only fixes. Screens wider than 767px are not affected. */
+@media (max-width: 767px) {
+  /* Door name plates: keep the words inside */
+  [class*="w-[78%]"] { width: 96% !important; }
+  [class~="whitespace-pre-line"][class*="text-[8px]"] { font-size: 7px !important; letter-spacing: 0 !important; overflow-wrap: anywhere; }
+
+  /* Category pages: smaller heading, so the project card has room */
+  [class*="text-[40px]"] { font-size: 26px !important; line-height: 1.1 !important; }
+  [class*="text-[40px]"] + p { font-size: 12px !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* The card stays below the heading and scrolls inside itself */
+  .card-stack { max-height: none !important; }
+  .card-3d { align-items: flex-start !important; touch-action: pan-y !important; }
+  .card-3d > * { max-height: 100%; overflow-y: auto !important; overscroll-behavior: contain; }
+
+  /* Up/down buttons in a row at the bottom, not over the text */
+  [class*="bottom-20"][class*="right-4"] { flex-direction: row !important; bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important; right: 10px !important; gap: 8px !important; }
+  [class*="bottom-20"][class*="right-4"] > div { display: none !important; }
+
+  /* Home page: nothing shows through behind the menu bar */
+  nav:has(.burger) { background: #0a0505 !important; }
+  .story-side { box-shadow: 0 -90px 0 #0a0505; }
+}
