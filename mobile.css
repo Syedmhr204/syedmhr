@@ -12,12 +12,12 @@
   .card-3d p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
   /* Doors: one big door at a time, swipe sideways */
-  .door-row { display: flex !important; justify-content: flex-start !important; gap: 14vw !important; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 19vw 24px !important; }
+  .door-row { display: flex !important; justify-content: flex-start !important; gap: 14vw !important; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 16vw 16px !important; flex: none !important; margin-top: auto; }
   .door-row > * { flex: none; scroll-snap-align: center; }
-  .door-panel { width: 62vw !important; height: min(48vh, 440px) !important; }
+  .door-panel { width: 68vw !important; height: clamp(400px, 62vh, 520px) !important; }
   [class*="w-[78%]"] { width: 80% !important; }
   .door-row [class~="whitespace-pre-line"] { font-size: 12px !important; letter-spacing: .06em !important; overflow-wrap: anywhere; }
-  .door-info { display: block !important; position: relative; z-index: 10; width: 100%; padding: 14px 28px; text-align: left; }
+  .door-info { display: block !important; position: relative; z-index: 10; width: 100%; padding: 4px 28px 10px; text-align: left; }
   .door-info h2 { font-size: 26px; font-weight: 700; color: #fff; margin: 0; }
   .door-info p { font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #ff6b6b; margin: 6px 0 14px; }
   .door-dots { display: flex; gap: 8px; }
